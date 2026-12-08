@@ -131,6 +131,85 @@ body.tmron{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .sumg div{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
 .sumg b{display:block;font:600 17px var(--f-mono);font-variant-numeric:tabular-nums}
 .sumg span{font:500 10px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+
+/* Hevy-style workout cards: big names, compact set table, green ticked rows */
+body{font-size:16px}
+.card.ex{padding:16px 14px 12px}
+.ex-top{align-items:center}
+.ex-name{font:700 1.3rem/1.2 var(--f-display);letter-spacing:-.01em;margin:0;color:var(--ink);overflow-wrap:anywhere}
+.ex-name .badge{font-size:13px;height:26px;vertical-align:3px}
+.vid{display:inline-flex;align-items:center;gap:5px;font:600 13px var(--f-body);padding:8px 12px 8px 10px;min-height:38px;border-radius:99px;background:var(--ink)!important;color:#F5F2EB!important;border:0!important}
+.vid svg{width:14px;height:14px;fill:currentColor}
+.spec{font-size:.95rem;margin-top:6px}
+.spec span{white-space:nowrap}
+.sets{display:block;margin:14px -6px 0}
+.srow{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 52px;gap:8px;align-items:center;padding:5px 6px;border-radius:10px}
+.sets.tm .srow{grid-template-columns:36px minmax(0,1fr) 52px}
+.srow.sh{padding-top:0;padding-bottom:2px;font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.srow.sh span{text-align:center}.srow.sh span:first-child{text-align:center}
+.srow .sn{font:700 16px var(--f-mono);text-align:center;color:var(--ink)}
+.sets input{min-height:48px;font:600 19px var(--f-body);font-variant-numeric:tabular-nums;border-radius:10px}
+.sets input::placeholder{color:#9C9689;font-weight:500}
+.sdn{width:52px;height:48px}
+.srow.ok{background:#DCEBDF}
+.srow.ok input{background:#EEF6F0;border-color:#B9D6C2}
+.srow.ok .sn{color:var(--good)}
+.exfoot{display:flex;gap:8px;align-items:stretch;margin-top:8px}
+.addset{flex:1;margin:0;min-height:44px;border:0;border-radius:10px;background:var(--line);text-decoration:none;font:600 14px var(--f-body);color:var(--ink)}
+.exfoot .chk{margin:0;min-height:44px;font:600 14px var(--f-body);padding:0 12px;border-radius:10px;background:var(--field)}
+.exfoot .chk input{width:18px;height:18px}
+.tmrb{font-size:14.5px;min-height:44px}
+.lbl,.sec{font-size:12px}
+.hint{font-size:.85rem}
+@media (max-width:360px){.srow{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 46px;gap:6px}.sdn{width:46px}.ex-name{font-size:1.2rem}}
+
+/* Bold mono look: white page, black hero blocks, one bright orange */
+:root{--bg:#FFFFFF;--panel:#F4F4F2;--ink:#0B0B0B;--mute:#6E6E6E;--line:#E7E7E4;--line2:#D9D9D5;--accent:#FF6A00;--accent-ink:#FFFFFF;--accent-soft:#FFF1E6;--field:#FFFFFF;--good:#FF6A00}
+body{background:var(--bg)}
+h1{font-size:clamp(2rem,9vw,2.6rem);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.daytitle{font-size:1.75rem;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-top:26px}
+.logo svg{fill:var(--accent)}
+.card,.card.ex{background:var(--panel);border:0;border-radius:22px;box-shadow:none}
+.ex-name{font-weight:800;letter-spacing:-.025em}
+.ex-name .badge{background:var(--accent);color:#fff}
+.sec{color:var(--accent);font:700 12px var(--f-body);letter-spacing:.06em}
+.seg{background:none;padding:0;gap:8px}
+.seg button{background:var(--panel);border-radius:99px;color:var(--ink);font-weight:600;padding:9px 16px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.ss{background:none;border:0;border-left:0;padding:0}
+.sshead{background:var(--ink);color:#fff;border-radius:18px;padding:12px 14px;margin:0 0 8px}
+.sshead .sstxt{color:#fff}.sshead b{color:var(--accent)}
+.pill{background:var(--accent)}
+.vid{background:var(--ink)!important}
+.tmrb{background:var(--accent);border-color:var(--accent);color:#fff}
+.sets input{background:#fff;border-color:var(--line2)}
+.sdn{background:#fff}
+.sdn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.srow.ok{background:#FFE3CC}
+.srow.ok input{background:#FFF6EF;border-color:#FFC79E}
+.srow.ok .sn{color:var(--accent)}
+.addset{background:#E9E9E6}
+.exfoot .chk{background:#fff;border-color:var(--line2)}
+.ex.done{box-shadow:inset 0 0 0 2px var(--accent)!important;border:0}
+.chk.on{background:var(--ink)!important;color:#fff;border-color:var(--ink)}
+.ex .note{background:#FFF1E6;border-color:#FFD2AE}
+.tech,.fmt{background:#fff;border:1px solid var(--line)}
+.feel button{background:var(--panel);border:0;border-radius:12px}
+.feel button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.btn{border-radius:99px;background:var(--panel);border:0}
+.btn.pri{background:var(--ink);color:#fff}
+.fin{background:var(--accent);color:#fff;border-radius:22px;min-height:62px;font:700 18px var(--f-body);display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 22px}
+.fin::after{content:"→";display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-size:20px}
+.sum{background:var(--ink);color:#fff;border:0;border-radius:24px}
+.sum h2{color:#fff;font-weight:800;font-size:1.5rem;letter-spacing:-.02em}
+.sum .hint,.sum p{color:#BDBDBD}
+.sumg div{background:#1C1C1C;border:0;border-radius:14px}
+.sumg b{color:var(--accent);font-size:20px}.sumg span{color:#BDBDBD}
+.sum .btn{background:#262626;color:#fff}.sum .btn.pri{background:var(--accent);color:#fff}
+.sum .msg{color:var(--accent)!important}
+#tmr{background:var(--ink);border-radius:22px}
+#tmr .tt{color:#fff}#tmr.end .tt{color:var(--accent)}
+.chip{background:var(--panel);border:0}
 </style>
 </head>
 <body>
@@ -178,10 +257,12 @@ function start(P){
   function setsOf(l,e){const m=/\d+/.exec(String(l.sets||''));const base=m?Math.min(10,Math.max(1,+m[0])):3;return Math.max(base,+e.n||0,wsOf(e).length,rsOf(e).length)}
   const prevKg=(W,j)=>{for(let x=j-1;x>=0;x--)if(String(W[x]||'').trim())return String(W[x]).trim();return ''};
   const repHint=l=>{const m=/\d+/.exec(String(l.reps||''));return m?m[0]:''};
-  function setBoxes(l,e,i){const n=setsOf(l,e),W=wsOf(e),R=rsOf(e),rh=repHint(l);
-    let h='<div class="sets" role="group" aria-label="Sets for '+esc(l.n)+'"><span class="sh">Set</span><span class="sh">kg</span><span class="sh">Reps</span><span class="sh c">Done</span>';const SD=Array.isArray(e.sd)?e.sd:[];
-    const sk=sugKg(l);for(let j=0;j<n;j++)h+='<span class="sn">'+(j+1)+'</span><input type="text" inputmode="decimal" data-i="'+i+'" data-f="w" data-j="'+j+'" data-sug="'+esc(sk)+'" value="'+esc(W[j]||'')+'" placeholder="'+esc(prevKg(W,j)||sk)+'" aria-label="Set '+(j+1)+' weight in kg" autocomplete="off"><input type="text" inputmode="numeric" data-i="'+i+'" data-f="r" data-j="'+j+'" value="'+esc(R[j]||'')+'" placeholder="'+esc(rh)+'" aria-label="Set '+(j+1)+' reps" autocomplete="off"><button type="button" class="sdn" data-sdone="'+i+'|'+j+'" aria-pressed="'+(!!SD[j])+'" aria-label="Set '+(j+1)+' done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>';
-    return h+'</div>'+(sk?'<p class="hint">The grey weight is what Krys planned. Leave it if you used it, or type what you lifted.</p>':'')+'<button type="button" class="addset" data-addset="'+i+'">+ Add a set</button>'}
+  let hintShown=false;
+  function setBoxes(l,e,i){const n=setsOf(l,e),W=wsOf(e),R=rsOf(e),tm=secOf(l.reps)>0,rh=tm?String(secOf(l.reps)):repHint(l),sk=sugKg(l);const SD=Array.isArray(e.sd)?e.sd:[];
+    let h='<div class="sets'+(tm?' tm':'')+'" role="group" aria-label="Sets for '+esc(l.n)+'"><div class="srow sh"><span>Set</span>'+(tm?'':'<span>kg</span>')+'<span>'+(tm?'Seconds':'Reps')+(l.ps?' / side':'')+'</span><span class="c">✓</span></div>';
+    for(let j=0;j<n;j++)h+='<div class="srow'+(SD[j]?' ok':'')+'"><span class="sn">'+(j+1)+'</span>'+(tm?'':'<input type="text" inputmode="decimal" data-i="'+i+'" data-f="w" data-j="'+j+'" data-sug="'+esc(sk)+'" value="'+esc(W[j]||'')+'" placeholder="'+esc(prevKg(W,j)||sk||'–')+'" aria-label="Set '+(j+1)+' weight in kg" autocomplete="off">')+'<input type="text" inputmode="numeric" data-i="'+i+'" data-f="r" data-j="'+j+'" value="'+esc(R[j]||'')+'" placeholder="'+esc(rh)+'" aria-label="Set '+(j+1)+(tm?' seconds':' reps')+'" autocomplete="off"><button type="button" class="sdn" data-sdone="'+i+'|'+j+'" aria-pressed="'+(!!SD[j])+'" aria-label="Set '+(j+1)+' done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>';
+    let hint='';if(sk&&!hintShown){hintShown=true;hint='<p class="hint">Grey weight = what Krys planned. Leave it if you used it, or type what you lifted.</p>'}
+    return h+'</div>'+hint}
   function setLog(e,sk){const W=wsOf(e),R=rsOf(e),n=Math.max(W.length,R.length),kg=[],rp=[];let last=sk||'';
     for(let j=0;j<n;j++){const w=String(W[j]||'').trim();if(w)last=w;const r=String(R[j]||'').trim();if(r){rp.push(r);kg.push(w||last||'-')}}
     let kgt=kg.length?(kg.every(x=>x===kg[0])?kg[0]:kg.join(' ')):(W.find(x=>String(x||'').trim())||'');
@@ -211,7 +292,7 @@ function start(P){
     if(on){if(!Array.isArray(e.ws))e.ws=wsOf(e).slice();if(!Array.isArray(e.rs))e.rs=rsOf(e).slice();delete e.kg;delete e.reps;
       while(e.ws.length<=j)e.ws.push('');while(e.rs.length<=j)e.rs.push('');
       const box=b.closest('.sets'),wi=box&&box.querySelector('input[data-f="w"][data-j="'+j+'"]'),ri=box&&box.querySelector('input[data-f="r"][data-j="'+j+'"]');
-      if(!String(e.ws[j]).trim()&&wi&&wi.placeholder)e.ws[j]=wi.placeholder;if(!String(e.rs[j]).trim()&&ri&&ri.placeholder)e.rs[j]=ri.placeholder;}
+      if(!String(e.ws[j]).trim()&&wi&&wi.placeholder&&wi.placeholder!=='–')e.ws[j]=wi.placeholder;if(!String(e.rs[j]).trim()&&ri&&ri.placeholder)e.rs[j]=ri.placeholder;}
     e.sd[j]=on?1:0;const n=setsOf(l,e);let all=true;for(let x=0;x<n;x++)if(!e.sd[x])all=false;if(all)e.done=true;else if(!on)e.done=false;
     render();
     if(on&&!l.ss&&+l.rest>0)tStart(+l.rest,'Rest');});
@@ -249,16 +330,16 @@ function start(P){
     if(b.dataset.unfin){delete s.fin;render();return}
     if(b.dataset.send)send()});
   function render(){
-    tabs();const d=P.days[day];let h='<div class="daytitle">'+esc(d.name||('Day '+(day+1)))+'</div><p class="daymeta">Week '+week+' of '+P.weeks+'</p>';
+    hintShown=false;tabs();const d=P.days[day];let h='<div class="daytitle">'+esc(d.name||('Day '+(day+1)))+'</div><p class="daymeta">Week '+week+' of '+P.weeks+'</p>';
     if(!d.lines.length&&!d.e)h+='<div class="card"><b>No exercises listed.</b><p class="note">Do this session as agreed with Krys and log how it went below.</p></div>';
     if(d.e){h+='<div class="card"><b>'+esc(({run:'Run',bike:'Bike',row:'Row',swim:'Swim',ski:'Ski',walk:'Walk'})[d.e.mode]||d.e.mode||'Endurance')+(d.e.min?' · '+esc(d.e.min)+' min':'')+'</b>'+(d.e.end?'<div class="endu"><span class="chip">'+esc(d.e.end==='easy'?'Easy':d.e.end==='hard'?'Hard':d.e.end)+'</span></div>':'')+(d.e.note?'<p class="note">'+esc(d.e.note)+'</p>':'')+'</div>'}
     function card(l,i,inGroup){
       const e=ent(week,day,i),pt=progTxt(l);
-      return '<div class="card ex'+(e.done?' done':'')+'"><div class="ex-top"><p class="ex-name">'+(l.label?'<span class="badge">'+esc(l.label)+'</span>':'')+esc(l.n)+'</p><a class="vid" href="'+esc(l.v||('https://www.youtube.com/results?search_query='+encodeURIComponent(l.n+' technique')))+'" target="_blank" rel="noopener noreferrer">'+(l.v?'Video':'Find video')+' ↗</a></div>'+
-      '<div class="spec"><span><b>'+esc(l.sets)+' × '+esc(l.reps)+(l.ps?' per side':'')+'</b></span>'+(sugKg(l)?'<span>Weight <b>'+esc(sugKg(l))+' kg</b></span>':'')+(l.rir?'<span>RIR <b>'+esc(l.rir)+'</b></span>':'')+((l.rest&&!l.ss)?'<span>Rest <b>'+esc(l.rest)+' s</b></span>':'')+(l.ss?'<span>No rest, go to next</span>':'')+'</div>'+
+      return '<div class="card ex'+(e.done?' done':'')+'"><div class="ex-top"><h3 class="ex-name">'+(l.label?'<span class="badge">'+esc(l.label)+'</span>':'')+esc(l.n)+'</h3><a class="vid" href="'+esc(l.v||('https://www.youtube.com/results?search_query='+encodeURIComponent(l.n+' technique')))+'" target="_blank" rel="noopener noreferrer" aria-label="'+(l.v?'Watch technique video':'Find a technique video')+' for '+esc(l.n)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'+(l.v?'Video':'Find')+'</a></div>'+
+      '<div class="spec"><span><b>'+esc(l.sets)+' × '+esc(l.reps)+(l.ps?' per side':'')+'</b></span>'+(sugKg(l)?'<span><b>'+esc(sugKg(l))+' kg</b></span>':'')+(l.rir?'<span>RIR <b>'+esc(l.rir)+'</b></span>':'')+((l.rest&&!l.ss)?'<span>Rest <b>'+esc(fmtS(+l.rest||0))+'</b></span>':'')+(l.ss?'<span>No rest, go to next</span>':'')+'</div>'+
       (l.tech?'<p class="tech">'+esc(l.tech)+'</p>':'')+(l.note?'<p class="note">'+esc(l.note)+'</p>':'')+
       tmrBtns(l)+setBoxes(l,e,i)+
-      '<label class="chk'+(e.done?' on':'')+'"><input type="checkbox" data-i="'+i+'" data-f="done"'+(e.done?' checked':'')+'> Done</label></div>'}
+      '<div class="exfoot"><button type="button" class="addset" data-addset="'+i+'">+ Add set</button><label class="chk'+(e.done?' on':'')+'"><input type="checkbox" data-i="'+i+'" data-f="done"'+(e.done?' checked':'')+'> All done</label></div></div>'}
     let sec=null,i=0;const L=d.lines;
     while(i<L.length){
       const l=L[i];
