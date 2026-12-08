@@ -131,10 +131,6 @@ body.tmron{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .sumg div{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
 .sumg b{display:block;font:600 17px var(--f-mono);font-variant-numeric:tabular-nums}
 .sumg span{font:500 10px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.pbs{margin:0 0 10px;padding:0;list-style:none}
-.pbs li{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:.9rem}
-.pbs li b{font-weight:600}
-.pbs .pbt{flex:none;font:600 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent);border-radius:99px;padding:2px 8px}
 </style>
 </head>
 <body>
@@ -223,34 +219,25 @@ function start(P){
     if(b.dataset.tmr){tStart(+b.dataset.tmr,b.dataset.tk||'Rest');return}
     const x=b.dataset.tmrx;if(x==='stop'){tStop();return}if(!T.iv)return;T.end=Math.max(Date.now()+1000,T.end+(+x)*1000);tick()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T.iv){wake(true);tick()}});
-  /* ---- finish workout: summary (time, sets, volume, reps, personal bests) and a message for Krys ---- */
+  /* ---- finish workout: summary (time, sets, volume, reps) and a message for Krys ---- */
   const nkg=v=>{const n=parseFloat(String(v||'').replace(',','.'));return isFinite(n)?n:0};
   const fmtN=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
-  const e1=(w,r)=>r>0&&w>0?w*(1+r/30):0;
-  function setsDone(l,e){const W=wsOf(e),R=rsOf(e),SD=Array.isArray(e.sd)?e.sd:[],sk=sugKg(l);const n=Math.max(W.length,R.length,SD.length);const out=[];let last=sk;
+    function setsDone(l,e){const W=wsOf(e),R=rsOf(e),SD=Array.isArray(e.sd)?e.sd:[],sk=sugKg(l);const n=Math.max(W.length,R.length,SD.length);const out=[];let last=sk;
     for(let j=0;j<n;j++){const w=String(W[j]||'').trim();if(w)last=w;const r=String(R[j]||'').trim();if(!r&&!SD[j])continue;out.push({w:nkg(w||last),r:nkg(r)})}
     if(!out.length&&e.done){const m=/\d+/.exec(String(l.sets||''));for(let j=0;j<(m?+m[0]:0);j++)out.push({w:0,r:0})}return out}
-  function bestOf(name,skipW,skipD){let hw=0,be=0,bq=null;for(let w=1;w<=P.weeks;w++)for(let d=0;d<P.days.length;d++){if(w===skipW&&d===skipD)continue;
-    P.days[d].lines.forEach((l,i)=>{if(l.n!==name)return;const e=S[k(w,d,i)];if(!e)return;setsDone(l,e).forEach(q=>{if(q.r>0&&q.w>0){if(q.w>hw)hw=q.w;const x=e1(q.w,q.r);if(x>be){be=x;bq=q}}})})}
-    return {hw,be,bq}}
-  function summary(w,d){const D=P.days[d],s=sess(w,d);let sets=0,vol=0,reps=0;const pbs=[];
+  function summary(w,d){const D=P.days[d],s=sess(w,d);let sets=0,vol=0,reps=0;
     D.lines.forEach((l,i)=>{const e=S[k(w,d,i)];if(!e)return;const Q=setsDone(l,e);if(!Q.length)return;const timed=secOf(l.reps)>0,m=l.ps?2:1;
-      Q.forEach(q=>{sets++;if(!timed){reps+=q.r*m;vol+=q.w*q.r*m}});
-      if(timed)return;const prev=bestOf(l.n,w,d);if(!prev.hw)return;
-      let hw=0,be=0,bq=null;Q.forEach(q=>{if(q.r>0&&q.w>0){if(q.w>hw)hw=q.w;const x=e1(q.w,q.r);if(x>be){be=x;bq=q}}});
-      if(hw>prev.hw)pbs.push({t:'Heaviest',n:l.n,x:hw+' kg',was:prev.hw+' kg'});
-      else if(be>prev.be*1.001&&bq)pbs.push({t:'Best set',n:l.n,x:bq.w+' kg × '+bq.r,was:prev.bq.w+' kg × '+prev.bq.r})});
+      Q.forEach(q=>{sets++;if(!timed){reps+=q.r*m;vol+=q.w*q.r*m}})});
     const min=s.t0?Math.max(1,Math.round(((s.fin||Date.now())-s.t0)/60000)):0;
-    return {sets,vol:Math.round(vol),reps:Math.round(reps),pbs,min,feel:s.feel||null}}
+    return {sets,vol:Math.round(vol),reps:Math.round(reps),min,feel:s.feel||null}}
   function sumText(w,d){const D=P.days[d],m=summary(w,d);
     return [(P.client?P.client+': ':'')+(D.name||('Day '+(d+1)))+' (week '+w+') done ✅',
       [m.min?m.min+' min':'',m.sets+' sets',m.vol?fmtN(m.vol)+' kg total':'',m.reps?m.reps+' reps':''].filter(Boolean).join(' · ')].concat(
-      m.pbs.length?['🏆 '+m.pbs.map(p=>p.n+' '+p.x+' ('+(p.t==='Heaviest'?'heaviest':'best set')+', was '+p.was+')').join('; ')]:[],
       m.feel?['Felt '+m.feel+'/10']:[]).join('\n')}
   function sumCard(w,d){const m=summary(w,d);
     return '<div class="sum" id="sum"><h2>Workout complete 💪</h2><p class="sub" style="margin:0">'+esc(P.days[d].name||('Day '+(d+1)))+' · week '+w+'</p>'+
       '<div class="sumg"><div><b>'+(m.min?m.min:'–')+'</b><span>min</span></div><div><b>'+m.sets+'</b><span>sets</span></div><div><b>'+(m.vol?fmtN(m.vol):'–')+'</b><span>kg total</span></div><div><b>'+(m.reps||'–')+'</b><span>reps</span></div></div>'+
-      (m.pbs.length?'<ul class="pbs">'+m.pbs.map(p=>'<li><span class="pbt">PB</span><span><b>'+esc(p.n)+'</b> '+esc(p.x)+' <span class="hint" style="margin:0">was '+esc(p.was)+'</span></span></li>').join('')+'</ul>':'<p class="hint" style="margin:0 0 10px">No new personal bests this time'+(m.sets?'. Keep stacking sessions.':'.')+'</p>')+
+      '<p class="hint" style="margin:0 0 10px">Send it to Krys so your session is logged.</p>'+
       '<div class="btns" style="margin-bottom:0"><button class="btn pri" type="button" data-send="1">Send to Krys</button><button class="btn" type="button" data-unfin="1">Back to workout</button></div><div class="msg" id="sumMsg" role="status" aria-live="polite"></div></div>'}
   function sendText(){const t=build(false);return sumText(week,day)+'\n\n'+t}
   async function send(){const t=sendText(),m=$('sumMsg');
@@ -292,7 +279,7 @@ function start(P){
     D.lines.forEach((l,i)=>{const e=S[k(w,d,i)];if(hasLog(e)){any=true;const g=setLog(e,sugKg(l,w));out.push(l.n+' | '+l.sets+'x'+l.reps+' | kg: '+(g.kg||'-')+' | reps: '+(g.reps||'-')+' | done: '+(e.done?'yes':'no'))}});
     if(!any)return null;const t=new Date(s.fin||s.t0||Date.now()),ds=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
     const sm=summary(w,d);
-    return ['week: '+w+' | day: '+(d+1)+' | name: '+(D.name||'')+' | date: '+ds+' | feel: '+(s.feel?s.feel+'/10':'-')].concat(out,s.fin?['summary: '+[sm.min?sm.min+' min':'',sm.sets+' sets',sm.vol+' kg'].filter(Boolean).join(', ')+(sm.pbs.length?', PB: '+sm.pbs.map(p=>p.n+' '+p.x).join('; ').replace(/\|/g,'/'):'')]:[],s.note?['note: '+String(s.note).replace(/\s+/g,' ')]:[],['---']).join('\n')}
+    return ['week: '+w+' | day: '+(d+1)+' | name: '+(D.name||'')+' | date: '+ds+' | feel: '+(s.feel?s.feel+'/10':'-')].concat(out,s.fin?['summary: '+[sm.min?sm.min+' min':'',sm.sets+' sets',sm.vol+' kg'].filter(Boolean).join(', ')]:[],s.note?['note: '+String(s.note).replace(/\s+/g,' ')]:[],['---']).join('\n')}
   function build(all){const b=[];if(all){for(let w=1;w<=P.weeks;w++)for(let d=0;d<P.days.length;d++){const x=lines(w,d);if(x)b.push(x)}}else{const x=lines(week,day);if(x)b.push(x)}
     return b.length?['KRYSLOG v1','id: '+P.id,'client: '+P.client,'program: '+P.name,'---'].concat(b).join('\n'):''}
   async function copy(all){const t=build(all),o=$('out'),m=$('msg');o.value=t;
