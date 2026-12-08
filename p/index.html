@@ -102,12 +102,16 @@ h1,.daytitle{font-weight:700;letter-spacing:-.01em}
 .btn.pri{background:var(--ink);border-color:var(--ink);color:#F5F2EB}
 
 /* one row per set */
-.sets{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);gap:6px 8px;align-items:center;margin-top:12px}
+.sets{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 48px;gap:6px 8px;align-items:center;margin-top:12px}
 .sets .sh{font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .sets .sn{font:700 15px var(--f-body);text-align:center;color:var(--ink)}
 .sets input{width:100%;min-height:46px;font:500 17px var(--f-body);text-align:center;padding:8px;border:1px solid var(--line2);border-radius:10px;background:var(--field);color:var(--ink)}
 .sets input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
 .sets input::placeholder{color:#A8A296}
+.sdn{width:48px;height:46px;border:1px solid var(--line2);border-radius:10px;background:var(--field);color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.sdn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sdn[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#fff}
+.sets .sh.c{text-align:center}
 .addset{margin-top:8px;border:0;background:none;padding:6px 2px;font:600 13px var(--f-body);color:var(--ink);text-decoration:underline;cursor:pointer}
 .tmrs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .tmrb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font:600 13.5px var(--f-body);cursor:pointer}
@@ -152,7 +156,7 @@ function start(P){
   const progTxt=l=>{const st=l.step?(l.step+' kg'):'a little';
     return l.prog==='double'?'When you hit the top reps on every set, add '+st+' next time.':l.prog==='load'?'When all sets are clean, add '+st+' next time.':l.prog==='hold'?'Keep the load the same and aim for better quality.':''};
   $('view').innerHTML='<h1>'+esc(P.name)+'</h1><div class="row"><span class="chip">'+P.weeks+(+P.weeks===1?' week':' weeks')+'</span><span class="chip">'+P.days.length+(P.days.length===1?' session':' sessions')+' a week</span></div>'+
-   '<div class="card" style="margin-top:12px"><details class="how"><summary>How to use this page</summary><p><b>Sets × reps</b> is the target. <b>RIR</b> is reps in reserve: RIR 2 means stop with about two good reps left.</p><p>Tap the video chip to see the exercise. Enter the weight and the reps you did, then tick the exercise when it is done.</p><p>Your entries stay on this phone. After a session, copy your log at the bottom and send it to me as a message.</p></details></div>'+
+   '<div class="card" style="margin-top:12px"><details class="how"><summary>How to use this page</summary><p><b>Sets × reps</b> is the target. <b>RIR</b> is reps in reserve: RIR 2 means stop with about two good reps left.</p><p>Tap the video chip to see the exercise. Enter the weight and the reps you did and tap the tick after each set: the rest timer starts and beeps when it is time for the next set. If you used the grey weight and reps, just tap the tick.</p><p>Your entries stay on this phone. After a session, copy your log at the bottom and send it to me as a message.</p></details></div>'+
    '<div class="lbl">Week</div><div class="seg" id="weeks"></div><div class="lbl">Session</div><div class="seg" id="days"></div><div id="day"></div>'+
    '<div class="lbl">Send your log to Krys</div><div class="card"><p class="sub" style="margin-top:0">Copy the text and paste it into a message to me.</p><div class="btns"><button class="btn pri" id="copyDay" type="button">Copy this session</button><button class="btn" id="copyAll" type="button">Copy everything</button></div><div class="msg" id="msg" role="status" aria-live="polite"></div><label class="lbl" for="out" style="display:block;margin-top:8px">Log text</label><textarea id="out" readonly></textarea></div>'+
    '<footer>Program by Przemyslaw Krys · <a href="https://kryspt.com" style="color:var(--link)">kryspt.com</a></footer>';
@@ -168,18 +172,18 @@ function start(P){
   const prevKg=(W,j)=>{for(let x=j-1;x>=0;x--)if(String(W[x]||'').trim())return String(W[x]).trim();return ''};
   const repHint=l=>{const m=/\d+/.exec(String(l.reps||''));return m?m[0]:''};
   function setBoxes(l,e,i){const n=setsOf(l,e),W=wsOf(e),R=rsOf(e),rh=repHint(l);
-    let h='<div class="sets" role="group" aria-label="Sets for '+esc(l.n)+'"><span class="sh">Set</span><span class="sh">kg</span><span class="sh">Reps</span>';
-    const sk=sugKg(l);for(let j=0;j<n;j++)h+='<span class="sn">'+(j+1)+'</span><input type="text" inputmode="decimal" data-i="'+i+'" data-f="w" data-j="'+j+'" data-sug="'+esc(sk)+'" value="'+esc(W[j]||'')+'" placeholder="'+esc(prevKg(W,j)||sk)+'" aria-label="Set '+(j+1)+' weight in kg" autocomplete="off"><input type="text" inputmode="numeric" data-i="'+i+'" data-f="r" data-j="'+j+'" value="'+esc(R[j]||'')+'" placeholder="'+esc(rh)+'" aria-label="Set '+(j+1)+' reps" autocomplete="off">';
+    let h='<div class="sets" role="group" aria-label="Sets for '+esc(l.n)+'"><span class="sh">Set</span><span class="sh">kg</span><span class="sh">Reps</span><span class="sh c">Done</span>';const SD=Array.isArray(e.sd)?e.sd:[];
+    const sk=sugKg(l);for(let j=0;j<n;j++)h+='<span class="sn">'+(j+1)+'</span><input type="text" inputmode="decimal" data-i="'+i+'" data-f="w" data-j="'+j+'" data-sug="'+esc(sk)+'" value="'+esc(W[j]||'')+'" placeholder="'+esc(prevKg(W,j)||sk)+'" aria-label="Set '+(j+1)+' weight in kg" autocomplete="off"><input type="text" inputmode="numeric" data-i="'+i+'" data-f="r" data-j="'+j+'" value="'+esc(R[j]||'')+'" placeholder="'+esc(rh)+'" aria-label="Set '+(j+1)+' reps" autocomplete="off"><button type="button" class="sdn" data-sdone="'+i+'|'+j+'" aria-pressed="'+(!!SD[j])+'" aria-label="Set '+(j+1)+' done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>';
     return h+'</div>'+(sk?'<p class="hint">The grey weight is what Krys planned. Leave it if you used it, or type what you lifted.</p>':'')+'<button type="button" class="addset" data-addset="'+i+'">+ Add a set</button>'}
   function setLog(e,sk){const W=wsOf(e),R=rsOf(e),n=Math.max(W.length,R.length),kg=[],rp=[];let last=sk||'';
     for(let j=0;j<n;j++){const w=String(W[j]||'').trim();if(w)last=w;const r=String(R[j]||'').trim();if(r){rp.push(r);kg.push(w||last||'-')}}
     let kgt=kg.length?(kg.every(x=>x===kg[0])?kg[0]:kg.join(' ')):(W.find(x=>String(x||'').trim())||'');
     return {kg:kgt,reps:rp.join(' ')}}
-  const hasLog=e=>!!(e&&(e.done||wsOf(e).some(x=>String(x||'').trim())||rsOf(e).some(x=>String(x||'').trim())));
+  const hasLog=e=>!!(e&&(e.done||(Array.isArray(e.sd)&&e.sd.some(Boolean))||wsOf(e).some(x=>String(x||'').trim())||rsOf(e).some(x=>String(x||'').trim())));
   /* ---- timer with beep: rest between sets, and work time for timed exercises (40 s, 2 min) ---- */
   const CLK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>';
   const secOf=v=>{v=String(v||'');let m=/(\d+(?:[.,]\d+)?)\s*min/i.exec(v);if(m)return Math.round(parseFloat(m[1].replace(',','.'))*60);m=/(\d+)\s*(?:s|sec|secs|seconds?)\b/i.exec(v);return m?+m[1]:0};
-  function tmrBtns(l){const w=secOf(l.reps),r=(!l.ss&&+l.rest>0)?+l.rest:0;if(!w&&!r)return '';
+  function tmrBtns(l){const w=secOf(l.reps),r=0;if(!w&&!r)return '';
     return '<div class="tmrs">'+(w?'<button type="button" class="tmrb" data-tmr="'+w+'" data-tk="'+esc((l.n||'')+(l.ps?' · per side':''))+'">'+CLK+'Start '+esc(fmtS(w))+'</button>':'')+(r?'<button type="button" class="tmrb" data-tmr="'+r+'" data-tk="Rest">'+CLK+'Rest '+esc(fmtS(r))+'</button>':'')+'</div>'}
   function fmtS(n){return n<60?n+' s':n%60?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):(n/60)+' min'}
   let AC=null,T={end:0,lbl:'',iv:null,last:-1,wl:null};
@@ -195,6 +199,15 @@ function start(P){
       clearInterval(T.iv);T.iv=null;setTimeout(()=>{if(!T.iv)tStop()},4000)}T.last=left}}
   function tStart(sec,lbl){ac();beep(660,.08);T.end=Date.now()+sec*1000;T.lbl=lbl;T.last=-1;bar.classList.remove('end');$('tmrk').textContent=lbl==='Rest'?'Rest':lbl;bar.hidden=false;document.body.classList.add('tmron');clearInterval(T.iv);T.iv=setInterval(tick,250);tick();wake(true)}
   function tStop(){clearInterval(T.iv);T.iv=null;bar.hidden=true;bar.classList.remove('end');document.body.classList.remove('tmron');wake(false)}
+  document.addEventListener('click',ev=>{const b=ev.target.closest('[data-sdone]');if(!b)return;const [i,j]=b.dataset.sdone.split('|').map(Number);
+    const L=P.days[day].lines,l=L[i],e=ent(week,day,i);if(!l)return;if(!Array.isArray(e.sd))e.sd=[];const on=!e.sd[j];
+    if(on){if(!Array.isArray(e.ws))e.ws=wsOf(e).slice();if(!Array.isArray(e.rs))e.rs=rsOf(e).slice();delete e.kg;delete e.reps;
+      while(e.ws.length<=j)e.ws.push('');while(e.rs.length<=j)e.rs.push('');
+      const box=b.closest('.sets'),wi=box&&box.querySelector('input[data-f="w"][data-j="'+j+'"]'),ri=box&&box.querySelector('input[data-f="r"][data-j="'+j+'"]');
+      if(!String(e.ws[j]).trim()&&wi&&wi.placeholder)e.ws[j]=wi.placeholder;if(!String(e.rs[j]).trim()&&ri&&ri.placeholder)e.rs[j]=ri.placeholder;}
+    e.sd[j]=on?1:0;const n=setsOf(l,e);let all=true;for(let x=0;x<n;x++)if(!e.sd[x])all=false;if(all)e.done=true;else if(!on)e.done=false;
+    render();
+    if(on&&!l.ss&&+l.rest>0)tStart(+l.rest,'Rest');});
   document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tmr],[data-tmrx]');if(!b)return;
     if(b.dataset.tmr){tStart(+b.dataset.tmr,b.dataset.tk||'Rest');return}
     const x=b.dataset.tmrx;if(x==='stop'){tStop();return}if(!T.iv)return;T.end=Math.max(Date.now()+1000,T.end+(+x)*1000);tick()});
