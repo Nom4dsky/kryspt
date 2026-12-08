@@ -109,6 +109,17 @@ h1,.daytitle{font-weight:700;letter-spacing:-.01em}
 .sets input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
 .sets input::placeholder{color:#A8A296}
 .addset{margin-top:8px;border:0;background:none;padding:6px 2px;font:600 13px var(--f-body);color:var(--ink);text-decoration:underline;cursor:pointer}
+.tmrs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.tmrb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font:600 13.5px var(--f-body);cursor:pointer}
+.tmrb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+#tmr{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100% - 24px));background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 28px rgba(0,0,0,.25);z-index:50}
+#tmr[hidden]{display:none}
+#tmr .tl{min-width:0;flex:1}
+#tmr .tk{font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tmr .tt{font:600 30px/1.1 var(--f-mono);font-variant-numeric:tabular-nums}
+#tmr.end .tt{color:var(--accent)}
+#tmr button{flex:none;border:1px solid rgba(255,255,255,.25);background:none;color:inherit;border-radius:8px;min-width:46px;min-height:44px;padding:0 10px;font:600 13px var(--f-body);cursor:pointer}
+body.tmron{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
@@ -165,6 +176,29 @@ function start(P){
     let kgt=kg.length?(kg.every(x=>x===kg[0])?kg[0]:kg.join(' ')):(W.find(x=>String(x||'').trim())||'');
     return {kg:kgt,reps:rp.join(' ')}}
   const hasLog=e=>!!(e&&(e.done||wsOf(e).some(x=>String(x||'').trim())||rsOf(e).some(x=>String(x||'').trim())));
+  /* ---- timer with beep: rest between sets, and work time for timed exercises (40 s, 2 min) ---- */
+  const CLK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>';
+  const secOf=v=>{v=String(v||'');let m=/(\d+(?:[.,]\d+)?)\s*min/i.exec(v);if(m)return Math.round(parseFloat(m[1].replace(',','.'))*60);m=/(\d+)\s*(?:s|sec|secs|seconds?)\b/i.exec(v);return m?+m[1]:0};
+  function tmrBtns(l){const w=secOf(l.reps),r=(!l.ss&&+l.rest>0)?+l.rest:0;if(!w&&!r)return '';
+    return '<div class="tmrs">'+(w?'<button type="button" class="tmrb" data-tmr="'+w+'" data-tk="'+esc((l.n||'')+(l.ps?' · per side':''))+'">'+CLK+'Start '+esc(fmtS(w))+'</button>':'')+(r?'<button type="button" class="tmrb" data-tmr="'+r+'" data-tk="Rest">'+CLK+'Rest '+esc(fmtS(r))+'</button>':'')+'</div>'}
+  function fmtS(n){return n<60?n+' s':n%60?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):(n/60)+' min'}
+  let AC=null,T={end:0,lbl:'',iv:null,last:-1,wl:null};
+  const ac=()=>{try{if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A()}if(AC&&AC.state==='suspended')AC.resume()}catch(e){}return AC};
+  function beep(f,d,t0){const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(t0||0);o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+  const bar=document.createElement('div');bar.id='tmr';bar.hidden=true;bar.setAttribute('role','timer');bar.setAttribute('aria-live','off');
+  bar.innerHTML='<div class="tl"><div class="tk" id="tmrk"></div><div class="tt" id="tmrt">0:00</div></div><button type="button" data-tmrx="-15" aria-label="15 seconds less">−15</button><button type="button" data-tmrx="15" aria-label="15 seconds more">+15</button><button type="button" data-tmrx="stop">Stop</button>';
+  document.body.appendChild(bar);
+  const mmss=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+  async function wake(on){try{if(on&&!T.wl&&navigator.wakeLock)T.wl=await navigator.wakeLock.request('screen');if(!on&&T.wl){T.wl.release();T.wl=null}}catch(e){}}
+  function tick(){const left=Math.max(0,Math.ceil((T.end-Date.now())/1000));$('tmrt').textContent=mmss(left);
+    if(left!==T.last){if(left>0&&left<=3)beep(880,.15);if(left===0&&T.last!==0){beep(1320,.35);beep(1320,.5,.45);try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}bar.classList.add('end');$('tmrk').textContent=T.lbl==='Rest'?'Rest over · next set':'Time · done';
+      clearInterval(T.iv);T.iv=null;setTimeout(()=>{if(!T.iv)tStop()},4000)}T.last=left}}
+  function tStart(sec,lbl){ac();beep(660,.08);T.end=Date.now()+sec*1000;T.lbl=lbl;T.last=-1;bar.classList.remove('end');$('tmrk').textContent=lbl==='Rest'?'Rest':lbl;bar.hidden=false;document.body.classList.add('tmron');clearInterval(T.iv);T.iv=setInterval(tick,250);tick();wake(true)}
+  function tStop(){clearInterval(T.iv);T.iv=null;bar.hidden=true;bar.classList.remove('end');document.body.classList.remove('tmron');wake(false)}
+  document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tmr],[data-tmrx]');if(!b)return;
+    if(b.dataset.tmr){tStart(+b.dataset.tmr,b.dataset.tk||'Rest');return}
+    const x=b.dataset.tmrx;if(x==='stop'){tStop();return}if(!T.iv)return;T.end=Math.max(Date.now()+1000,T.end+(+x)*1000);tick()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&T.iv){wake(true);tick()}});
   function render(){
     tabs();const d=P.days[day];let h='<div class="daytitle">'+esc(d.name||('Day '+(day+1)))+'</div><p class="daymeta">Week '+week+' of '+P.weeks+'</p>';
     if(!d.lines.length&&!d.e)h+='<div class="card"><b>No exercises listed.</b><p class="note">Do this session as agreed with Krys and log how it went below.</p></div>';
@@ -174,7 +208,7 @@ function start(P){
       return '<div class="card ex'+(e.done?' done':'')+'"><div class="ex-top"><p class="ex-name">'+(l.label?'<span class="badge">'+esc(l.label)+'</span>':'')+esc(l.n)+'</p><a class="vid" href="'+esc(l.v||('https://www.youtube.com/results?search_query='+encodeURIComponent(l.n+' technique')))+'" target="_blank" rel="noopener noreferrer">'+(l.v?'Video':'Find video')+' ↗</a></div>'+
       '<div class="spec"><span><b>'+esc(l.sets)+' × '+esc(l.reps)+(l.ps?' per side':'')+'</b></span>'+(sugKg(l)?'<span>Weight <b>'+esc(sugKg(l))+' kg</b></span>':'')+(l.rir?'<span>RIR <b>'+esc(l.rir)+'</b></span>':'')+((l.rest&&!l.ss)?'<span>Rest <b>'+esc(l.rest)+' s</b></span>':'')+(l.ss?'<span>No rest, go to next</span>':'')+'</div>'+
       (l.tech?'<p class="tech">'+esc(l.tech)+'</p>':'')+(l.note?'<p class="note">'+esc(l.note)+'</p>':'')+
-      setBoxes(l,e,i)+
+      tmrBtns(l)+setBoxes(l,e,i)+
       '<label class="chk'+(e.done?' on':'')+'"><input type="checkbox" data-i="'+i+'" data-f="done"'+(e.done?' checked':'')+'> Done</label></div>'}
     let sec=null,i=0;const L=d.lines;
     while(i<L.length){
