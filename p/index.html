@@ -210,6 +210,14 @@ h1{font-size:clamp(2rem,9vw,2.6rem);font-weight:800;letter-spacing:-.035em;line-
 #tmr{background:var(--ink);border-radius:22px}
 #tmr .tt{color:#fff}#tmr.end .tt{color:var(--accent)}
 .chip{background:var(--panel);border:0}
+
+/* ticked set: dimmed with a line through, the orange tick stays bright */
+.srow.ok{background:none}
+.srow.ok input{background:#F0F0EE;border-color:transparent;color:#9A9A96;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#B5B5B0}
+.srow.ok .sn{color:#B5B5B0;text-decoration:line-through}
+.ex.done{box-shadow:none!important}
+.ex.done .ex-name,.ex.done .spec{opacity:.45}
+.ex.done .ex-name::after{content:" ✓";color:var(--accent);opacity:1}
 </style>
 </head>
 <body>
@@ -242,7 +250,7 @@ function start(P){
   const progTxt=l=>{const st=l.step?(l.step+' kg'):'a little';
     return l.prog==='double'?'When you hit the top reps on every set, add '+st+' next time.':l.prog==='load'?'When all sets are clean, add '+st+' next time.':l.prog==='hold'?'Keep the load the same and aim for better quality.':''};
   $('view').innerHTML='<h1>'+esc(P.name)+'</h1><div class="row"><span class="chip">'+P.weeks+(+P.weeks===1?' week':' weeks')+'</span><span class="chip">'+P.days.length+(P.days.length===1?' session':' sessions')+' a week</span></div>'+
-   '<div class="card" style="margin-top:12px"><details class="how"><summary>How to use this page</summary><p><b>Sets × reps</b> is the target. <b>RIR</b> is reps in reserve: RIR 2 means stop with about two good reps left.</p><p>Tap the video chip to see the exercise. Enter the weight and the reps you did and tap the tick after each set: the rest timer starts and beeps when it is time for the next set. If you used the grey weight and reps, just tap the tick.</p><p>Your entries stay on this phone. After a session, copy your log at the bottom and send it to me as a message.</p></details></div>'+
+   '<div class="card" style="margin-top:12px"><details class="how"><summary>How to use this page</summary><p><b>Sets × reps</b> is the target. <b>RIR</b> is reps in reserve: RIR 2 means stop with about two good reps left.</p><p>Tap the video chip to see the exercise. Enter the weight and the reps you did and tap the tick after each set: the rest timer starts and beeps when it is time for the next set. If you used the grey weight and reps, just tap the tick. <b>Only ticked sets count</b> in your summary and log.</p><p>Your entries stay on this phone. After a session, copy your log at the bottom and send it to me as a message.</p></details></div>'+
    '<div class="lbl">Week</div><div class="seg" id="weeks"></div><div class="lbl">Session</div><div class="seg" id="days"></div><div id="day"></div>'+
    '<div class="lbl">Send your log to Krys</div><div class="card"><p class="sub" style="margin-top:0">Copy the text and paste it into a message to me.</p><div class="btns"><button class="btn pri" id="copyDay" type="button">Copy this session</button><button class="btn" id="copyAll" type="button">Copy everything</button></div><div class="msg" id="msg" role="status" aria-live="polite"></div><label class="lbl" for="out" style="display:block;margin-top:8px">Log text</label><textarea id="out" readonly></textarea></div>'+
    '<footer>Program by Przemyslaw Krys · <a href="https://kryspt.com" style="color:var(--link)">kryspt.com</a></footer>';
@@ -263,11 +271,16 @@ function start(P){
     for(let j=0;j<n;j++)h+='<div class="srow'+(SD[j]?' ok':'')+'"><span class="sn">'+(j+1)+'</span>'+(tm?'':'<input type="text" inputmode="decimal" data-i="'+i+'" data-f="w" data-j="'+j+'" data-sug="'+esc(sk)+'" value="'+esc(W[j]||'')+'" placeholder="'+esc(prevKg(W,j)||sk||'–')+'" aria-label="Set '+(j+1)+' weight in kg" autocomplete="off">')+'<input type="text" inputmode="numeric" data-i="'+i+'" data-f="r" data-j="'+j+'" value="'+esc(R[j]||'')+'" placeholder="'+esc(rh)+'" aria-label="Set '+(j+1)+(tm?' seconds':' reps')+'" autocomplete="off"><button type="button" class="sdn" data-sdone="'+i+'|'+j+'" aria-pressed="'+(!!SD[j])+'" aria-label="Set '+(j+1)+' done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>';
     let hint='';if(sk&&!hintShown){hintShown=true;hint='<p class="hint">Grey weight = what Krys planned. Leave it if you used it, or type what you lifted.</p>'}
     return h+'</div>'+hint}
+  const isTk=(e,j)=>Array.isArray(e.sd)?!!e.sd[j]:!!e.done;
   function setLog(e,sk){const W=wsOf(e),R=rsOf(e),n=Math.max(W.length,R.length),kg=[],rp=[];let last=sk||'';
-    for(let j=0;j<n;j++){const w=String(W[j]||'').trim();if(w)last=w;const r=String(R[j]||'').trim();if(r){rp.push(r);kg.push(w||last||'-')}}
+    for(let j=0;j<n;j++){const w=String(W[j]||'').trim();if(w)last=w;const r=String(R[j]||'').trim();if(r&&isTk(e,j)){rp.push(r);kg.push(w||last||'-')}}
     let kgt=kg.length?(kg.every(x=>x===kg[0])?kg[0]:kg.join(' ')):(W.find(x=>String(x||'').trim())||'');
     return {kg:kgt,reps:rp.join(' ')}}
-  const hasLog=e=>!!(e&&(e.done||(Array.isArray(e.sd)&&e.sd.some(Boolean))||wsOf(e).some(x=>String(x||'').trim())||rsOf(e).some(x=>String(x||'').trim())));
+  function fillSet(l,e,j){if(!Array.isArray(e.ws))e.ws=wsOf(e).slice();if(!Array.isArray(e.rs))e.rs=rsOf(e).slice();delete e.kg;delete e.reps;
+    while(e.ws.length<=j)e.ws.push('');while(e.rs.length<=j)e.rs.push('');const tm=secOf(l.reps)>0;
+    if(!tm&&!String(e.ws[j]).trim()){const p=prevKg(e.ws,j)||sugKg(l);if(p)e.ws[j]=p}
+    if(!String(e.rs[j]).trim()){const r=tm?String(secOf(l.reps)):repHint(l);if(r)e.rs[j]=r}}
+  const hasLog=e=>!!(e&&(e.done||(Array.isArray(e.sd)&&e.sd.some(Boolean))));
   /* ---- timer with beep: rest between sets, and work time for timed exercises (40 s, 2 min) ---- */
   const CLK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>';
   const secOf=v=>{v=String(v||'');let m=/(\d+(?:[.,]\d+)?)\s*min/i.exec(v);if(m)return Math.round(parseFloat(m[1].replace(',','.'))*60);m=/(\d+)\s*(?:s|sec|secs|seconds?)\b/i.exec(v);return m?+m[1]:0};
@@ -304,7 +317,7 @@ function start(P){
   const nkg=v=>{const n=parseFloat(String(v||'').replace(',','.'));return isFinite(n)?n:0};
   const fmtN=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
     function setsDone(l,e){const W=wsOf(e),R=rsOf(e),SD=Array.isArray(e.sd)?e.sd:[],sk=sugKg(l);const n=Math.max(W.length,R.length,SD.length);const out=[];let last=sk;
-    for(let j=0;j<n;j++){const w=String(W[j]||'').trim();if(w)last=w;const r=String(R[j]||'').trim();if(!r&&!SD[j])continue;out.push({w:nkg(w||last),r:nkg(r)})}
+    for(let j=0;j<n;j++){const w=String(W[j]||'').trim();if(w)last=w;const r=String(R[j]||'').trim();if(!isTk(e,j))continue;out.push({w:nkg(w||last),r:nkg(r)})}
     if(!out.length&&e.done){const m=/\d+/.exec(String(l.sets||''));for(let j=0;j<(m?+m[0]:0);j++)out.push({w:0,r:0})}return out}
   function summary(w,d){const D=P.days[d],s=sess(w,d);let sets=0,vol=0,reps=0;
     D.lines.forEach((l,i)=>{const e=S[k(w,d,i)];if(!e)return;const Q=setsDone(l,e);if(!Q.length)return;const timed=secOf(l.reps)>0,m=l.ps?2:1;
@@ -371,7 +384,7 @@ function start(P){
     else if(b.dataset.addset!=null&&b.dataset.addset!==''){const l=P.days[day].lines[+b.dataset.addset],e=ent(week,day,+b.dataset.addset);e.n=setsOf(l,e)+1;render()}
     else if(b.dataset.feel){const s=sess(week,day);s.feel=s.feel===+b.dataset.feel?null:+b.dataset.feel;render()}});
   document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='cm'){sess(week,day).note=t.value;save();return}
-    if(t.dataset&&t.dataset.f){touch();const e=ent(week,day,+t.dataset.i);if(t.dataset.f==='done'){e.done=t.checked;const c=t.closest('.ex');c.classList.toggle('done',t.checked);c.querySelector('.chk').classList.toggle('on',t.checked)}
+    if(t.dataset&&t.dataset.f){touch();const e=ent(week,day,+t.dataset.i);if(t.dataset.f==='done'){const l=P.days[day].lines[+t.dataset.i],n=setsOf(l,e);e.sd=[];for(let j=0;j<n;j++){if(t.checked)fillSet(l,e,j);e.sd[j]=t.checked?1:0}e.done=t.checked;save();render();return}
       else if(t.dataset.f==='w'||t.dataset.f==='r'){if(!Array.isArray(e.ws))e.ws=wsOf(e).slice();if(!Array.isArray(e.rs))e.rs=rsOf(e).slice();delete e.kg;delete e.reps;const j=+t.dataset.j,A=t.dataset.f==='w'?e.ws:e.rs;while(A.length<=j)A.push('');A[j]=t.value;
         if(t.dataset.f==='w'){const box=t.closest('.sets');box.querySelectorAll('input[data-f="w"]').forEach(x=>{const jj=+x.dataset.j;if(jj>j)x.placeholder=prevKg(e.ws,jj)||x.dataset.sug||''})}}
       else e[t.dataset.f]=t.value;save()}});
