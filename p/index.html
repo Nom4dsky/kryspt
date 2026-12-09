@@ -218,6 +218,12 @@ h1{font-size:clamp(2rem,9vw,2.6rem);font-weight:800;letter-spacing:-.035em;line-
 .ex.done{box-shadow:none!important}
 .ex.done .ex-name,.ex.done .spec{opacity:.45}
 .ex.done .ex-name::after{content:" ✓";color:var(--accent);opacity:1}
+
+/* today's target from last time */
+.nx{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#fff;font-size:.95rem;line-height:1.4;color:var(--ink)}
+.nx b{font-weight:700}
+.nx.up,.nx.bw{background:var(--ink);color:#fff}.nx.up b,.nx.bw b{color:var(--accent)}
+.nx.down{background:#FFF1E6}
 </style>
 </head>
 <body>
@@ -239,7 +245,7 @@ async function decode(h){
 const PROG={d:'double',l:'load',h:'hold'};
 function norm(o){
   return {id:o.i||('p'+(o.n||'').length),name:o.n||'Program',client:o.c||'',weeks:Math.max(1,+o.w||4),
-    days:o.d.map(d=>({name:d.n||'',lines:(d.l||[]).map(a=>({sec:a[0]||'',n:a[1]||'',sets:a[2]||'',reps:a[3]||'',rir:a[4]||'',rest:a[5]||'',note:a[6]||'',prog:PROG[a[7]]||'',step:a[8]||'',v:a[9]?('https://www.youtube.com/watch?v='+a[9]):'',label:a[10]||'',ss:a[11]==='1',tech:a[12]||'',load:a[13]||'',ps:a[14]==='1'})),e:d.e||null,f:d.f||{}}))}}
+    days:o.d.map(d=>({name:d.n||'',lines:(d.l||[]).map(a=>({sec:a[0]||'',n:a[1]||'',sets:a[2]||'',reps:a[3]||'',rir:a[4]||'',rest:a[5]||'',note:a[6]||'',prog:PROG[a[7]]||'',step:a[8]||'',v:a[9]?('https://www.youtube.com/watch?v='+a[9]):'',label:a[10]||'',ss:a[11]==='1',tech:a[12]||'',load:a[13]||'',ps:a[14]==='1',lp:a[15]||''})),e:d.e||null,f:d.f||{}}))}}
 function start(P){
   document.title=P.name+' | KRYS PT';
   $('who').textContent=P.client?('For '+P.client):'';
@@ -266,20 +272,50 @@ function start(P){
   const prevKg=(W,j)=>{for(let x=j-1;x>=0;x--)if(String(W[x]||'').trim())return String(W[x]).trim();return ''};
   const repHint=l=>{const m=/\d+/.exec(String(l.reps||''));return m?m[0]:''};
   let hintShown=false;
-  function setBoxes(l,e,i){const n=setsOf(l,e),W=wsOf(e),R=rsOf(e),tm=secOf(l.reps)>0,rh=tm?String(secOf(l.reps)):repHint(l),sk=sugKg(l);const SD=Array.isArray(e.sd)?e.sd:[];
+  function setBoxes(l,e,i){const n=setsOf(l,e),W=wsOf(e),R=rsOf(e),tm=secOf(l.reps)>0,rh=tm?String(secOf(l.reps)):repHint(l),sk=tm?sugKg(l):nxKg(l);const SD=Array.isArray(e.sd)?e.sd:[];
     let h='<div class="sets'+(tm?' tm':'')+'" role="group" aria-label="Sets for '+esc(l.n)+'"><div class="srow sh"><span>Set</span>'+(tm?'':'<span>kg</span>')+'<span>'+(tm?'Seconds':'Reps')+(l.ps?' / side':'')+'</span><span class="c">✓</span></div>';
-    for(let j=0;j<n;j++)h+='<div class="srow'+(SD[j]?' ok':'')+'"><span class="sn">'+(j+1)+'</span>'+(tm?'':'<input type="text" inputmode="decimal" data-i="'+i+'" data-f="w" data-j="'+j+'" data-sug="'+esc(sk)+'" value="'+esc(W[j]||'')+'" placeholder="'+esc(prevKg(W,j)||sk||'–')+'" aria-label="Set '+(j+1)+' weight in kg" autocomplete="off">')+'<input type="text" inputmode="numeric" data-i="'+i+'" data-f="r" data-j="'+j+'" value="'+esc(R[j]||'')+'" placeholder="'+esc(rh)+'" aria-label="Set '+(j+1)+(tm?' seconds':' reps')+'" autocomplete="off"><button type="button" class="sdn" data-sdone="'+i+'|'+j+'" aria-pressed="'+(!!SD[j])+'" aria-label="Set '+(j+1)+' done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>';
-    let hint='';if(sk&&!hintShown){hintShown=true;hint='<p class="hint">Grey weight = what Krys planned. Leave it if you used it, or type what you lifted.</p>'}
+    for(let j=0;j<n;j++)h+='<div class="srow'+(SD[j]?' ok':'')+'"><span class="sn">'+(j+1)+'</span>'+(tm?'':'<input type="text" inputmode="decimal" data-i="'+i+'" data-f="w" data-j="'+j+'" data-sug="'+esc(sk)+'" value="'+esc(W[j]||'')+'" placeholder="'+esc(prevKg(W,j)||sk||'–')+'" aria-label="Set '+(j+1)+' weight in kg" autocomplete="off">')+'<input type="text" inputmode="numeric" data-i="'+i+'" data-f="r" data-j="'+j+'" value="'+esc(R[j]||'')+'" placeholder="'+esc(tm?rh:(nxReps(l,j)||rh))+'" aria-label="Set '+(j+1)+(tm?' seconds':' reps')+'" autocomplete="off"><button type="button" class="sdn" data-sdone="'+i+'|'+j+'" aria-pressed="'+(!!SD[j])+'" aria-label="Set '+(j+1)+' done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>';
+    let hint='';if(sk&&!hintShown){hintShown=true;hint='<p class="hint">Grey numbers = your target today. Leave them if you hit them, or type what you did.</p>'}
     return h+'</div>'+hint}
   const isTk=(e,j)=>Array.isArray(e.sd)?!!e.sd[j]:!!e.done;
   function setLog(e,sk){const W=wsOf(e),R=rsOf(e),n=Math.max(W.length,R.length),kg=[],rp=[];let last=sk||'';
     for(let j=0;j<n;j++){const w=String(W[j]||'').trim();if(w)last=w;const r=String(R[j]||'').trim();if(r&&isTk(e,j)){rp.push(r);kg.push(w||last||'-')}}
     let kgt=kg.length?(kg.every(x=>x===kg[0])?kg[0]:kg.join(' ')):(W.find(x=>String(x||'').trim())||'');
     return {kg:kgt,reps:rp.join(' ')}}
+  /* ---- double progression: today's weight comes from the last time this lift was ticked (this phone, or Krys's log in the link) ---- */
+  const NUM=v=>{const x=parseFloat(String(v==null?'':v).replace(',','.'));return isFinite(x)?x:null};
+  const WARM=/warm|mobil|cool|activation|prep|finisher/i;
+  const RNG=r=>{r=String(r||'');if(/\d\s*(s|sec|secs|min)\b/i.test(r))return null;const m=/(\d+)\s*[-–]\s*(\d+)/.exec(r);if(m)return [+m[1],+m[2]];const n=/(\d+)/.exec(r);return n?[+n[1],+n[1]]:null};
+  const STEP=l=>{let s=NUM(l.step)||2.5;if(s===2.5&&/\b(db|dumbbells?|kb|kettlebells?)\b/i.test(l.n||''))s=2;return s};
+  const f2=x=>String(Math.round(x*100)/100);
+  const topW=s=>Math.max(0,...s.map(q=>q.w));
+  let NXC=new Map();
+  function expos(l){const o=[];const cur=S['s.'+week+'.'+day]||{};
+    Object.keys(S).forEach(key=>{const m=/^(\d+)\.(\d+)\.(\d+)$/.exec(key);if(!m)return;const w=+m[1],d=+m[2],i=+m[3];if(w===week&&d===day)return;
+      const L=P.days[d]&&P.days[d].lines[i];if(!L||L.n!==l.n)return;const e=S[key],W=wsOf(e),R=rsOf(e),q=[];let last=0;
+      for(let j=0;j<Math.max(W.length,R.length);j++){const w0=NUM(W[j]);if(w0!=null)last=w0;const r=NUM(R[j]);if(r!=null&&isTk(e,j)&&!/s$/i.test(String(R[j]).trim()))q.push({w:w0!=null?w0:last,r})}
+      if(!q.length)return;const ss=S['s.'+w+'.'+d]||{};const t=ss.fin||ss.t0||0;if(cur.t0&&t&&t>=cur.t0)return;
+      o.push({t:t||(w*100+d),day:t?new Date(t).toISOString().slice(0,10):'',s:q})});
+    String(l.lp||'').split(';').forEach(x=>{const [dt,ss]=x.split('|');if(!dt||!ss)return;if(o.some(y=>y.day===dt))return;
+      const q=ss.split(',').map(z=>{const [w,r]=z.split('x');return {w:NUM(w)||0,r:NUM(r)}}).filter(z=>z.r!=null);if(q.length)o.push({t:new Date(dt+'T12:00:00').getTime(),day:dt,s:q})});
+    return o.sort((a,b)=>b.t-a.t)}
+  function nx(l){if(NXC.has(l))return NXC.get(l);let r=null;
+    try{const R=RNG(l.reps);if(l.prog==='double'&&R&&!WARM.test(l.sec||'')){const E=expos(l),E1=E[0],E2=E[1];
+      if(E1){const [lo,hi]=R,s=E1.s,W=topW(s),st=STEP(l),m=/\d+/.exec(String(l.sets||'')),ps=m?+m[0]:1;
+        const top=s.length>=ps&&s.every(q=>q.r>=hi),below=x=>x.s.filter(q=>q.r<lo).length>=Math.min(2,x.s.length);
+        const same=s.every(q=>q.w===s[0].w),last=W>0?(same?f2(W)+' kg × '+s.map(q=>f2(q.r)).join(', '):s.map(q=>f2(q.w)+'×'+f2(q.r)).join(', ')+' kg'):s.map(q=>f2(q.r)).join(', ')+' reps';
+        const tot=s.reduce((a,q)=>a+q.r,0);
+        if(top&&W>0)r={k:'up',w:W+st,lo,txt:'Last: '+last+'. Top of the range on every set, so <b>add '+f2(st)+' kg: '+f2(W+st)+' kg</b>, aim '+lo+'+ reps.'};
+        else if(top)r={k:'bw',lo,txt:'Last: '+last+'. Top of the range on every set. <b>Make it harder</b>: slower, a harder version or add weight.'};
+        else if(W>0&&below(E1)&&E2&&below(E2)&&topW(E2.s)>=W){const d=Math.max(st,Math.round(W*0.08/st)*st),nw=Math.max(0,W-d);r={k:'down',w:nw,lo,txt:'Under '+lo+' reps two sessions in a row, so <b>drop to '+f2(nw)+' kg</b> and own the range.'}}
+        else r={k:'same',w:W>0?W:null,lo,prev:s.map(q=>q.r),txt:'Last: '+last+'. '+(W>0?'<b>Same '+f2(W)+' kg</b>, beat '+f2(tot)+' reps in total.':'<b>Beat '+f2(tot)+' reps</b> in total.')}}}}catch(e){r=null}
+    NXC.set(l,r);return r}
+  const nxKg=l=>{const n=nx(l);return n&&n.w!=null?f2(n.w):sugKg(l)};
+  const nxReps=(l,j)=>{const n=nx(l);if(!n)return '';if(n.k==='same'&&n.prev&&n.prev[j]!=null)return f2(n.prev[j]);if(n.k==='same'&&n.prev)return f2(n.prev[n.prev.length-1]);return String(n.lo)};
   function fillSet(l,e,j){if(!Array.isArray(e.ws))e.ws=wsOf(e).slice();if(!Array.isArray(e.rs))e.rs=rsOf(e).slice();delete e.kg;delete e.reps;
     while(e.ws.length<=j)e.ws.push('');while(e.rs.length<=j)e.rs.push('');const tm=secOf(l.reps)>0;
-    if(!tm&&!String(e.ws[j]).trim()){const p=prevKg(e.ws,j)||sugKg(l);if(p)e.ws[j]=p}
-    if(!String(e.rs[j]).trim()){const r=tm?String(secOf(l.reps)):repHint(l);if(r)e.rs[j]=r}}
+    if(!tm&&!String(e.ws[j]).trim()){const p=prevKg(e.ws,j)||nxKg(l);if(p)e.ws[j]=p}
+    if(!String(e.rs[j]).trim()){const r=tm?String(secOf(l.reps)):(nxReps(l,j)||repHint(l));if(r)e.rs[j]=r}}
   const hasLog=e=>!!(e&&(e.done||(Array.isArray(e.sd)&&e.sd.some(Boolean))));
   /* ---- timer with beep: rest between sets, and work time for timed exercises (40 s, 2 min) ---- */
   const CLK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>';
@@ -343,14 +379,14 @@ function start(P){
     if(b.dataset.unfin){delete s.fin;render();return}
     if(b.dataset.send)send()});
   function render(){
-    hintShown=false;tabs();const d=P.days[day];let h='<div class="daytitle">'+esc(d.name||('Day '+(day+1)))+'</div><p class="daymeta">Week '+week+' of '+P.weeks+'</p>';
+    hintShown=false;NXC=new Map();tabs();const d=P.days[day];let h='<div class="daytitle">'+esc(d.name||('Day '+(day+1)))+'</div><p class="daymeta">Week '+week+' of '+P.weeks+'</p>';
     if(!d.lines.length&&!d.e)h+='<div class="card"><b>No exercises listed.</b><p class="note">Do this session as agreed with Krys and log how it went below.</p></div>';
     if(d.e){h+='<div class="card"><b>'+esc(({run:'Run',bike:'Bike',row:'Row',swim:'Swim',ski:'Ski',walk:'Walk'})[d.e.mode]||d.e.mode||'Endurance')+(d.e.min?' · '+esc(d.e.min)+' min':'')+'</b>'+(d.e.end?'<div class="endu"><span class="chip">'+esc(d.e.end==='easy'?'Easy':d.e.end==='hard'?'Hard':d.e.end)+'</span></div>':'')+(d.e.note?'<p class="note">'+esc(d.e.note)+'</p>':'')+'</div>'}
     function card(l,i,inGroup){
       const e=ent(week,day,i),pt=progTxt(l);
       return '<div class="card ex'+(e.done?' done':'')+'"><div class="ex-top"><h3 class="ex-name">'+(l.label?'<span class="badge">'+esc(l.label)+'</span>':'')+esc(l.n)+'</h3><a class="vid" href="'+esc(l.v||('https://www.youtube.com/results?search_query='+encodeURIComponent(l.n+' technique')))+'" target="_blank" rel="noopener noreferrer" aria-label="'+(l.v?'Watch technique video':'Find a technique video')+' for '+esc(l.n)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'+(l.v?'Video':'Find')+'</a></div>'+
-      '<div class="spec"><span><b>'+esc(l.sets)+' × '+esc(l.reps)+(l.ps?' per side':'')+'</b></span>'+(sugKg(l)?'<span><b>'+esc(sugKg(l))+' kg</b></span>':'')+(l.rir?'<span>RIR <b>'+esc(l.rir)+'</b></span>':'')+((l.rest&&!l.ss)?'<span>Rest <b>'+esc(fmtS(+l.rest||0))+'</b></span>':'')+(l.ss?'<span>No rest, go to next</span>':'')+'</div>'+
-      (l.tech?'<p class="tech">'+esc(l.tech)+'</p>':'')+(l.note?'<p class="note">'+esc(l.note)+'</p>':'')+
+      '<div class="spec"><span><b>'+esc(l.sets)+' × '+esc(l.reps)+(l.ps?' per side':'')+'</b></span>'+(sugKg(l)&&!(nx(l)&&nx(l).w!=null)?'<span><b>'+esc(sugKg(l))+' kg</b></span>':'')+(l.rir?'<span>RIR <b>'+esc(l.rir)+'</b></span>':'')+((l.rest&&!l.ss)?'<span>Rest <b>'+esc(fmtS(+l.rest||0))+'</b></span>':'')+(l.ss?'<span>No rest, go to next</span>':'')+'</div>'+
+      (nx(l)?'<p class="nx '+nx(l).k+'">'+({up:'📈 ',down:'↘️ ',bw:'📈 ',same:'🎯 '})[nx(l).k]+nx(l).txt+'</p>':'')+(l.tech?'<p class="tech">'+esc(l.tech)+'</p>':'')+(l.note?'<p class="note">'+esc(l.note)+'</p>':'')+
       tmrBtns(l)+setBoxes(l,e,i)+
       '<div class="exfoot"><button type="button" class="addset" data-addset="'+i+'">+ Add set</button><label class="chk'+(e.done?' on':'')+'"><input type="checkbox" data-i="'+i+'" data-f="done"'+(e.done?' checked':'')+'> All done</label></div></div>'}
     let sec=null,i=0;const L=d.lines;
