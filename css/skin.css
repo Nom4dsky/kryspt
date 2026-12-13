@@ -10,3 +10,51 @@
 body,body *{font-family:'Inter',system-ui,sans-serif}
 h1,h2,h3,.nav-logo,.foot-logo,.reviews-hero h1{font-family:'Inter Tight','Inter',system-ui,sans-serif;font-weight:500}
 h1,h2{letter-spacing:-.01em}
+
+/* ── match the homepage: dark header and opening, cream body ── */
+body{background:#F5F2ED}
+nav,header{background:#151413;border-bottom:1px solid #2f2c29}
+nav{display:flex;align-items:center;justify-content:flex-start;gap:24px;min-height:72px;padding-top:12px;padding-bottom:12px}
+nav>:first-child{margin-right:auto}
+nav .logo,nav .nav-logo,header .logo{display:flex;align-items:center;gap:0;color:#F5F2ED;font:600 1.05rem 'Inter Tight',sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+nav .logo::before,nav .nav-logo::before,header .logo::before{content:"";width:22px;height:34px;margin-right:10px;background:url(/images/znaczek.png) center/contain no-repeat;filter:brightness(0) invert(1)}
+nav .logo span,nav .nav-logo span,header .logo span{color:#D97757}
+nav .nav-link,nav .nav-back,header .right a{color:#F5F2ED;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+nav .nav-link:hover,nav .nav-back:hover{color:#D97757}
+nav .nav-book{background:#D97757;color:#1A1A1A;font:600 .72rem 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:14px 20px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.lang-toggle,header .lang{border:1px solid #F5F2ED}
+.lang-btn,header .lang button{border:0;color:#F5F2ED;background:none}
+.lang-btn.active,header .lang button.active{background:#F5F2ED;color:#151413;border:0}
+
+.hero,.article-hero,.reviews-hero{background:#151413;color:#F5F2ED;border:0}
+.hero{box-shadow:0 0 0 100vmax #151413;clip-path:inset(0 -100vmax);margin-bottom:40px}
+.hero *,.article-hero .lead,.reviews-hero p{color:#CFC8BD}
+.hero h1,.article-hero h1,.reviews-hero h1{color:#F5F2ED;overflow-wrap:anywhere}
+.hero h1 span,.reviews-hero h1 span{color:#D97757}
+.hero .category,.hero .eyebrow,.hero .label{color:#D97757}
+
+/* reviews page */
+body .reviews-filters{padding-top:2rem}
+body .f-btn{border-color:#C9C1B4;color:#5A6070}
+body .f-btn.active{background:#D97757;border-color:#D97757;color:#1A1A1A}
+body .carousel-slide,body .static-grid{background:transparent;gap:20px}
+body .tcard{background:#EDE7DD;color:#1A1A1A}
+body .tcard p{color:#3D4451;font-size:.95rem}
+body .tcard-name{color:#1A1A1A}
+body .tcard-type.inperson{color:#5A6070}
+body .dot{background:#C9C1B4}body .dot.active{background:#D97757}
+body .reviews-cta{background:#151413;color:#F5F2ED}
+body .cta-btn{color:#1A1A1A;background:#D97757}
+body footer{background:#151413}
+body footer .foot-logo{color:#F5F2ED}
+
+/* 404 */
+body.nf{background:#151413;color:#F5F2ED}
+body.nf p{color:#CFC8BD}
+
+@media (max-width:640px){nav .nav-book{display:none}nav{gap:14px;padding-left:20px;padding-right:20px}}
+
+/* long Polish options must not stretch the calculator on phones */
+.calc-field{min-width:0}
+.calc-field select,.calc-field input{width:100%;max-width:100%;min-width:0}
+@media (max-width:640px){*:has(>.calc-field){grid-template-columns:minmax(0,1fr)!important}}
