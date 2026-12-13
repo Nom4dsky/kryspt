@@ -114,14 +114,14 @@
   </div>
 </div>
 <div class="article">
-  <p class="intro">Większość kalkulatorów kalorii rzuca Ci liczbę i znika. Ten daje Ci kalorie podtrzymujące, cele zależne od celu, pełny podział makroskładników i praktyczne uzasadnienie każdej liczby - żebyś naprawdę wiedział co z tym zrobić.</p>
+  <p class="intro">Większość kalkulatorów kalorii rzuca Ci liczbę i znika. Ten daje Ci kalorie podtrzymujące, cel kaloryczny dopasowany do ciebie, pełny podział makroskładników i praktyczne uzasadnienie każdej liczby - żeby było jasne, co z tym zrobić.</p>
 
   <h2>Kalkulator</h2>
   <p>Wpisz swoje aktualne dane i szczery poziom aktywności. Liczba to punkt startowy, nie wyrok. Każdy kalkulator jest szacunkiem. Twoje prawdziwe TDEE to taki poziom spożycia, przy którym waga pozostaje stabilna przez 2-3 tygodnie regularnego śledzenia.</p>
 
   <div class="tip-box">
     <div class="tip-label">Narzędzia do Śledzenia</div>
-    <p>Żeby faktycznie wykorzystać te liczby, musisz śledzić spożycie - przynajmniej przez pierwsze kilka tygodni. <strong>Cronometer</strong> jest najdokładniejszy pod względem mikroelementów i jakości białka. <strong>MyFitnessPal</strong> ma największą bazę produktów i jest łatwiejszy w codziennym użyciu. Oba działają - najlepsza aplikacja to ta, którą faktycznie będziesz otwierał. Śledź przez 2-3 tygodnie żeby poznać swój poziom bazowy, potem często wystarczy sama świadomość bez obsesyjnego logowania.</p>
+    <p>Żeby faktycznie wykorzystać te liczby, musisz śledzić spożycie - przynajmniej przez pierwsze kilka tygodni. <strong>Cronometer</strong> jest najdokładniejszy pod względem mikroelementów i jakości białka. <strong>MyFitnessPal</strong> ma największą bazę produktów i jest łatwiejszy w codziennym użyciu. Oba działają - najlepsza aplikacja to ta, którą naprawdę będziesz otwierać. Śledź przez 2-3 tygodnie, żeby poznać swój poziom bazowy, potem często wystarczy sama świadomość bez obsesyjnego logowania.</p>
   </div>
 
   <div class="calc-wrap">
@@ -148,16 +148,16 @@
       <div class="tdee-display" id="tdee-display">-</div>
       <div class="tdee-label">kcal / dzień</div>
       <div class="goal-cards">
-        <div class="goal-card" id="cut-card"><div class="goal-name">Redukcja</div><div class="goal-cal" id="cut-cal">-</div><div class="goal-diff">-400 kcal/day</div></div>
-        <div class="goal-card active" id="maintain-card"><div class="goal-name">Utrzymanie</div><div class="goal-cal" id="maintain-cal">-</div><div class="goal-diff">maintenance</div></div>
-        <div class="goal-card" id="bulk-card"><div class="goal-name">Masa</div><div class="goal-cal" id="bulk-cal">-</div><div class="goal-diff">+250 kcal/day</div></div>
+        <div class="goal-card" id="cut-card"><div class="goal-name">Redukcja</div><div class="goal-cal" id="cut-cal">-</div><div class="goal-diff">-400 kcal/dzień</div></div>
+        <div class="goal-card active" id="maintain-card"><div class="goal-name">Utrzymanie</div><div class="goal-cal" id="maintain-cal">-</div><div class="goal-diff">utrzymanie</div></div>
+        <div class="goal-card" id="bulk-card"><div class="goal-name">Masa</div><div class="goal-cal" id="bulk-cal">-</div><div class="goal-diff">+250 kcal/dzień</div></div>
       </div>
       <div class="goal-selector">
         <button class="goal-btn" onclick="setGoal('cut', this)">Redukcja</button>
         <button class="goal-btn active" onclick="setGoal('maintain', this)">Utrzymanie</button>
         <button class="goal-btn" onclick="setGoal('bulk', this)">Masa</button>
       </div>
-      <div class="results-title">Macro Targets</div>
+      <div class="results-title">Cele makro</div>
       <div class="macro-grid">
         <div class="macro-card"><div class="macro-name">Białko</div><div class="macro-g"><span id="protein-g">-</span>g</div><div class="macro-cal" id="protein-cal">- kcal</div></div>
         <div class="macro-card"><div class="macro-name">Tłuszcze</div><div class="macro-g"><span id="fat-g">-</span>g</div><div class="macro-cal" id="fat-cal">- kcal</div></div>
@@ -176,13 +176,13 @@
   </div>
 
   <h2>Jakość Białka - Nie Każdy Gram Jest Taki Sam</h2>
-  <p>40g białka z piersi kurczaka i 40g z przetworzonego batona białkowego to nie to samo. <strong>Zawartość leucyny i strawność</strong> to czynniki, które naprawdę decydują o tym jak skutecznie Twoje ciało wykorzystuje to białko do naprawy i wzrostu mięśni. Leucyna to aminokwas wyzwalający syntezę białek mięśniowych - a różne źródła białka zawierają jej bardzo różne ilości.</p>
+  <p>40g białka z piersi kurczaka i 40g z przetworzonego batona białkowego to nie to samo. <strong>Zawartość leucyny i strawność</strong> to czynniki, które naprawdę decydują o tym, jak skutecznie Twoje ciało wykorzystuje to białko do naprawy i wzrostu mięśni. Leucyna to aminokwas wyzwalający syntezę białek mięśniowych - a różne źródła białka zawierają jej bardzo różne ilości.</p>
   <p>Białka zwierzęce - kurczak, wołowina, ryby, jaja, nabiał - są bogate w leucynę i wysoko strawne. Białka roślinne są zazwyczaj uboższe w leucynę i wymagają większych ilości by wywołać tę samą odpowiedź anaboliczną. Nie oznacza to, że dieta roślinna nie może wspierać wzrostu mięśni - absolutnie może - ale wymaga większej uwagi na całkowite spożycie i różnorodność źródeł. Białko serwatkowe (whey) jest wyjątkowo bogate w leucynę, dlatego pozostaje najlepiej przebadanym suplementem wspierającym mięśnie.</p>
   <p>Praktyczny wniosek: jeśli osiągasz cel białkowy głównie przez całe białka zwierzęce, prawdopodobnie dostarczasz wystarczająco leucyny. Jeśli jesteś na diecie roślinnej, celuj w górny zakres spożycia białka i priorytetuj soję, edamame, soczewicę i białko grochowe, które mają lepszy profil leucyny niż większość źródeł roślinnych.</p>
 
   <h2>Tłuszcze - Nieprzekraczalne Minimum</h2>
   <p>Tłuszcze ustawione są na minimum <strong>25% całkowitych kalorii</strong>. Tłuszcze nie są opcjonalne - są substratem dla testosteronu, estrogenu i innych hormonów steroidowych. Metaanaliza z 2021 roku wykazała statystycznie istotne redukcje całkowitego testosteronu, wolnego testosteronu i DHT na diecie niskotłuszczowej w porównaniu z dietami wyższotłuszczowymi. Systematyczne schodzenie poniżej 20% kalorii z tłuszczu nie jest warte hormonalnych kosztów.</p>
-  <p>Praktyczne minimum oparte na dowodach wynosi około 0.3g na kg masy ciała jako absolutna dolna granica. Kalkulator używa 25% kalorii celowych - zazwyczaj wyższe niż to minimum i bardziej odpowiednie w kontekście treningowym.</p>
+  <p>Praktyczne minimum oparte na dowodach wynosi około 0.3g na kg masy ciała jako absolutna dolna granica. Kalkulator używa 25% kalorii docelowych - zazwyczaj wyższe niż to minimum i bardziej odpowiednie w kontekście treningowym.</p>
   <div class="tip-box">
     <div class="tip-label">Praktyczne Wskazówki - Tłuszcze</div>
     <p>Nie bój się tłuszczu - po prostu go uwzględniaj. Jaja, oliwa z oliwek, awokado, orzechy, tłuste ryby i pełnotłusty nabiał to Twoje główne źródła. Jeśli jesteś na deficycie kalorycznym, priorytetyzuj tłuszcze jednonienasycone i omega-3. Unikaj zbyt agresywnego cięcia tłuszczów podczas redukcji - bardziej zrównoważone jest pierwsze zmniejszenie węglowodanów. Twarde minimum: 40-50g tłuszczu dziennie niezależnie od kalorii.</p>
@@ -196,24 +196,24 @@
   </div>
 
   <h2>Jak Faktycznie Używać Tych Liczb</h2>
-  <p>Śledź spożycie względem tych celów przez dwa do trzech tygodni przed wprowadzeniem jakichkolwiek zmian. Ważyć się codziennie i uśredniać tydzień - dzienne wahania 1-2kg są normalne i nic nie mówią. Liczy się tygodniowy trend.</p>
+  <p>Śledź spożycie względem tych celów przez dwa do trzech tygodni przed wprowadzeniem jakichkolwiek zmian. Waż się codziennie i licz średnią z tygodnia - dzienne wahania 1-2kg są normalne i nic nie mówią. Liczy się tygodniowy trend.</p>
   <ul class="styled">
-    <li>Jeśli przybierasz wagę na kalorii podtrzymującej, zmniejsz o 100-150 kcal i ponownie oceń po dwóch tygodniach.</li>
-    <li>Jeśli tracisz wagę na kalorii podtrzymującej, dodaj 100-150 kcal.</li>
+    <li>Jeśli przybierasz wagę na kaloriach podtrzymujących, zmniejsz o 100-150 kcal i ponownie oceń po dwóch tygodniach.</li>
+    <li>Jeśli tracisz wagę na kaloriach podtrzymujących, dodaj 100-150 kcal.</li>
     <li>Dla redukcji: 400 kcal poniżej utrzymania daje około 0.4-0.5kg utraty tłuszczu tygodniowo - zrównoważone i chroniące mięśnie.</li>
     <li>Dla masy: 250 kcal powyżej utrzymania minimalizuje przyrost tłuszczu wspierając wzrost. Większe nadwyżki nie budują mięśni szybciej u większości ludzi.</li>
-    <li>Nie goniaj za perfekcją codziennie. Trafiaj w tygodniowe sumy. Zły dzień nie niszczy tygodnia. Niekonsekwencja przez tygodnie - tak.</li>
+    <li>Nie goń za perfekcją codziennie. Trafiaj w tygodniowe sumy. Zły dzień nie niszczy tygodnia. Niekonsekwencja przez tygodnie - tak.</li>
   </ul>
 
   <div class="pull-quote">
-    <p>Najczęstszy błąd żywieniowy to nie jedzenie za dużo ani za mało. To niewiedzenie co faktycznie jesz.</p>
+    <p>Najczęstszy błąd żywieniowy to nie jedzenie za dużo ani za mało. To niewiedza, co tak naprawdę jesz.</p>
   </div>
 
   <h2>Dlaczego Postęp Zwalnia - Termogeneza Adaptacyjna</h2>
   <p>Po 4-6 tygodniach konsekwentnego deficytu kalorycznego Twoje ciało się adaptuje. TDEE spada - nie dlatego, że kalkulator się mylił, ale dlatego, że Twoje ciało się broni. To nazywa się <strong>termogenezą adaptacyjną</strong>. Aktywność pozatreningowa spada, trawienie staje się wydajniejsze, hormony się zmieniają. Efekt: potrzebujesz mniej kalorii niż sugeruje oryginalne obliczenie by kontynuować utratę wagi.</p>
-  <p>To jest normalne i oczekiwane. Nie oznacza, że Twój metabolizm jest uszkodzony. Co robić gdy postęp staje:</p>
+  <p>To jest normalne i oczekiwane. Nie oznacza, że Twój metabolizm jest uszkodzony. Co robić, gdy postęp staje:</p>
   <ul class="styled">
-    <li><strong>Przerwa dietetyczna:</strong> 1-2 tygodnie na kaloriach podtrzymujących. Hormony częściowo się resetują, adherencja poprawia się i możesz kontynuować z bardziej responsywnym systemem.</li>
+    <li><strong>Przerwa dietetyczna:</strong> 1-2 tygodnie na kaloriach podtrzymujących. Hormony częściowo się resetują, łatwiej trzymać się planu i możesz kontynuować z bardziej responsywnym systemem.</li>
     <li><strong>Zwiększ aktywność:</strong> dodaj 2000-3000 kroków dziennie przed dalszym zmniejszaniem kalorii. Ruch o niskiej intensywności to najbardziej niedoceniane narzędzie redukcji.</li>
     <li><strong>Zmniejsz kalorie nieznacznie:</strong> spadek o 100-150 kcal tylko po wykluczeniu błędów śledzenia. Nie tnij kalorii agresywnie - przyspiesza to adaptację i utrudnia kolejną fazę.</li>
     <li><strong>Sprawdź śledzenie:</strong> większość zastojów to nie adaptacja - to niedoszacowane spożycie. Oleje do gotowania, sosy, przekąski i napoje to zwykłe przyczyny.</li>
@@ -221,10 +221,10 @@
 
   <h2>Alkohol - Ukryta Zmienna</h2>
   <p>Alkohol zawiera <strong>7 kcal na gram</strong> - więcej niż węglowodany (4 kcal/g) i prawie tyle co tłuszcze (9 kcal/g). Nie pasuje do żadnej kategorii makro i nie ma wartości odżywczej w kontekście składu ciała. Co ważniejsze, alkohol ostro hamuje syntezę białek mięśniowych i upośledza regenerację, szczególnie w 24-48 godzinach po sesji treningowej.</p>
-  <p>Nie oznacza to, że nie możesz pić. Oznacza, że musisz to uwzględniać. Standardowe piwo to około 150 kcal. Kieliszek wina około 120-130 kcal. Mocne alkohole bez mieszanek są niższe, około 60-70 kcal na shot. Śledź to jako dodatkowe źródło kalorii, nie jako węglowodany czy tłuszcze. Jeśli Twoje kalorie są w porządku i pijesz okazjonalnie, wpływ na skład ciała jest do opanowania. Jeśli nie widzisz postępu mimo osiągania celów, alkohol jest jedną z pierwszych zmiennych do szczczerego przejrzenia.</p>
+  <p>Nie oznacza to, że nie możesz pić. Oznacza, że musisz to uwzględniać. Standardowe piwo to około 150 kcal. Kieliszek wina około 120-130 kcal. Mocne alkohole bez mieszanek są niższe, około 60-70 kcal na shot. Śledź to jako dodatkowe źródło kalorii, nie jako węglowodany czy tłuszcze. Jeśli Twoje kalorie są w porządku i pijesz okazjonalnie, wpływ na skład ciała jest do opanowania. Jeśli nie widzisz postępu mimo osiągania celów, alkohol jest jedną z pierwszych zmiennych do szczerego przejrzenia.</p>
 
   <h2>Poziom Aktywności - Najsłabsze Ogniwo</h2>
-  <p>Mnożnik aktywności to największe źródło błędu w każdym kalkulatorze TDEE. Większość ludzi przecenia swój poziom. Praca biurowa z czterema sesjami na siłowni tygodniowo to lekka do umiarkowanej aktywności, nie bardzo aktywna. Jeśli masz wątpliwości, wybierz poziom niżej niż czujesz że powinieneś. Zawsze możesz dostosować w górę jeśli waga porusza się w złym kierunku.</p>
+  <p>Mnożnik aktywności to największe źródło błędu w każdym kalkulatorze TDEE. Większość ludzi przecenia swój poziom. Praca biurowa z czterema sesjami na siłowni tygodniowo to lekka do umiarkowanej aktywności, nie bardzo aktywna. Jeśli masz wątpliwości, wybierz poziom niżej niż podpowiada ci intuicja. Zawsze możesz dostosować w górę jeśli waga porusza się w złym kierunku.</p>
 
   <div class="section-divider"></div>
 
@@ -241,12 +241,12 @@
   <div class="section-divider"></div>
 
   <h2>Podsumowanie</h2>
-  <p>Kalorie wchodzące kontra wychodzące to realna zasada. Mechanizmy są bardziej złożone - hormony, termogeneza adaptacyjna, dostępność energii - ale fundamentalna zasada jest prawdziwa. Większość ludzi, którzy nie widzą rezultatów, albo je za dużo niż myślą, za mało niż myślą, albo nieregularnie robią jedno i drugie.</p>
+  <p>Kalorie wchodzące kontra wychodzące to realna zasada. Mechanizmy są bardziej złożone - hormony, termogeneza adaptacyjna, dostępność energii - ale fundamentalna zasada jest prawdziwa. Większość ludzi, którzy nie widzą rezultatów, jedzą więcej, niż im się wydaje, albo mniej, niż im się wydaje, albo na zmianę jedno i drugie.</p>
   <p>Kalkulator daje Ci punkt startowy. Konsekwentne śledzenie przez kilka tygodni daje Ci prawdziwe dane. Prawdziwe dane pozwalają podejmować prawdziwe decyzje. To cała gra.</p>
 
   <div class="callout">
     <h3>Chcesz pomocy we <span>wdrożeniu tego?</span></h3>
-    <p>Cele żywieniowe są użyteczne tylko z pasującym planem treningowym. Coaching 1:1 w Oslo i online - zbudowany wokół Twoich celów, Twojego harmonogramu i tego co naprawdę działa.</p>
+    <p>Cele żywieniowe są użyteczne tylko z pasującym planem treningowym. Coaching 1:1 w Oslo i online - zbudowany wokół Twoich celów, Twojego harmonogramu i tego, co naprawdę działa.</p>
     <a href="https://kryspt.com/#contact">Napisz do mnie</a>
   </div>
 
