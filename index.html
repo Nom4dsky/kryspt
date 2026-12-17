@@ -304,6 +304,11 @@ header .logo,header .nav-links a.link,header .menu-btn{color:#F5F2ED}
 header .logo img{filter:brightness(0) invert(1)}
 header .lang{border-color:#F5F2ED}header .lang button{color:#F5F2ED}header .lang button.active{background:#F5F2ED;color:#151413}
 header .menu-btn{border-color:#F5F2ED}
+.creds{background:var(--panel);border-bottom:1px solid var(--line)}
+.creds ul{list-style:none;margin:0;padding:18px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
+.creds li{font:500 .72rem 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.creds li b{color:var(--ink);font-weight:700}
+@media (max-width:640px){.creds ul{justify-content:flex-start;gap:8px 22px}}
 .hb{position:relative;background:#151413;color:#F5F2ED;border:0;padding:0;overflow:hidden;min-height:min(86vh,760px);display:flex;align-items:center}
 .hb-img{position:absolute;right:0;top:0;height:100%;width:56%;object-fit:cover;object-position:50% 22%;filter:brightness(.82) sepia(.15) saturate(1.05)}
 .hb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#151413 0,#151413 44%,rgba(21,20,19,.72) 54%,rgba(21,20,19,0) 76%)}
@@ -370,6 +375,19 @@ header .menu-btn{border-color:#F5F2ED}
     </figure>
   </div>
 </section>
+
+<!-- CREDENTIALS: edit this list to change what shows under the hero -->
+<div class="creds" role="region" aria-label="Credentials">
+  <div class="wrap">
+    <ul>
+      <li data-en="Certified in the UK" data-pl="Certyfikaty z UK">Certified in the UK</li>
+      <li data-en="SATS Sandvika trainer, level 2" data-pl="Trener SATS Sandvika, poziom 2">SATS Sandvika trainer, level 2</li>
+      <li data-en="<b>600+</b> PT sessions" data-pl="<b>600+</b> sesji treningowych"><b>600+</b> PT sessions</li>
+      <li data-en="<b>40+</b> clients coached" data-pl="<b>40+</b> osób w treningu"><b>40+</b> clients coached</li>
+      <li data-en="Coaching in English and Polish" data-pl="Trening po angielsku i po polsku">Coaching in English and Polish</li>
+    </ul>
+  </div>
+</div>
 
 <!-- EVERYDAY MOMENTS -->
 <section class="pains">
